@@ -53,67 +53,67 @@ MINIOPT_PRICE_FACTOR = 0.85
 DEFAULT_ALL_PRODUCTS = [
   {
     "id": "p1",
-    "name": "0.55г Hash | 40% Frappuccino, EAGLE",
-    "base_price": 2100
+    "name": "0.6г ★ Гаш | 40% Frappuccino, EAGLE ★",
+    "base_price": 2200
   },
   {
     "id": "p4",
-    "name": "1.0г Hash | 50% Frappuccino, EAGLE ",
+    "name": "1.1г ★ Гаш | 50% Frappuccino, EAGLE ★",
     "base_price": 3000
   },
   {
     "id": "p6",
-    "name": "0.5г ★ Мефедрон VHQ Crystall ★ 💎 ",
-    "base_price": 2550
+    "name": "0.6г ★ Мефедрон VHQ Crystall ★ 💎",
+    "base_price": 2600
   },
   {
     "id": "p7",
-    "name": "0.8г ★ Мефедрон VHQ Crystall ★ 💎 ",
-    "base_price": 3350
+    "name": "0.8г ★ Мефедрон VHQ Crystall ★ 💎",
+    "base_price": 3400
   },
   {
     "id": "p10",
-    "name": "1.0г ★ Мефедрон VHQ Crystall ★ 💎 ",
-    "base_price": 4350
+    "name": "1.2г ★ Мефедрон VHQ Crystall ★ 💎",
+    "base_price": 4600
   },
   {
     "id": "p8",
-    "name": "0.55г A-PVP | Crystals ",
-    "base_price": 2550
+    "name": "0.6г ★ A-PVP | Кристаллы белые ★ 💎",
+    "base_price": 2600
   },
   {
     "id": "p9",
-    "name": "1.0г A-PVP | Crystals ",
-    "base_price": 4250
+    "name": "0.8г ★ A-PVP | Кристаллы белые ★ 💎",
+    "base_price": 3500
   },
   {
     "id": "p11",
-    "name": "2.0г A-PVP | Crystals ",
-    "base_price": 6600
+    "name": "1.1г ★ A-PVP | Кристаллы белые ★ 💎",
+    "base_price": 4500
   },
   {
     "id": "p15",
-    "name": "0.55г A-PVP | Мука",
+    "name": "0.6г ★ A-PVP | Мука ★",
     "base_price": 2300
   },
   {
     "id": "p17",
-    "name": "1.0г A-PVP | Мука",
+    "name": "1.1г ★ A-PVP | Мука ★",
     "base_price": 4000
   },
   {
     "id": "p18",
-    "name": "2.0г A-PVP | Мука",
+    "name": "2.2г ★ A-PVP | Мука ★",
     "base_price": 6000
   },
   {
     "id": "p23",
-    "name": "1.0г ★Бoшки HQ AK - 47★ ",
+    "name": "1.1г ★ Бoшки HQ AK - 47 ★ ",
     "base_price": 3500
   },
   {
     "id": "p24",
-    "name": "0.55г ★Бoшки HQ AK - 47★ ",
+    "name": "0.6г ★ Бoшки HQ AK - 47 ★ ",
     "base_price": 2500
   },
   {
@@ -1867,67 +1867,67 @@ class CatalogService:
         core_defaults = [
   {
     "id": "p1",
-    "name": "0.55г Hash | 40% Frappuccino, EAGLE",
-    "base_price": 2100
+    "name": "0.6г ★ Гаш | 40% Frappuccino, EAGLE ★",
+    "base_price": 2200
   },
   {
     "id": "p4",
-    "name": "1.0г Hash | 50% Frappuccino, EAGLE ",
+    "name": "1.1г ★ Гаш | 50% Frappuccino, EAGLE ★",
     "base_price": 3000
   },
   {
     "id": "p6",
-    "name": "0.5г ★ Мефедрон VHQ Crystall ★ 💎 ",
-    "base_price": 2550
+    "name": "0.6г ★ Мефедрон VHQ Crystall ★ 💎",
+    "base_price": 2600
   },
   {
     "id": "p7",
-    "name": "0.8г ★ Мефедрон VHQ Crystall ★ 💎 ",
-    "base_price": 3350
+    "name": "0.8г ★ Мефедрон VHQ Crystall ★ 💎",
+    "base_price": 3400
   },
   {
     "id": "p10",
-    "name": "1.0г ★ Мефедрон VHQ Crystall ★ 💎 ",
-    "base_price": 4350
+    "name": "1.2г ★ Мефедрон VHQ Crystall ★ 💎",
+    "base_price": 4600
   },
   {
     "id": "p8",
-    "name": "0.55г A-PVP | Crystals ",
-    "base_price": 2550
+    "name": "0.6г ★ A-PVP | Кристаллы белые ★ 💎",
+    "base_price": 2600
   },
   {
     "id": "p9",
-    "name": "1.0г A-PVP | Crystals ",
-    "base_price": 4250
+    "name": "0.8г ★ A-PVP | Кристаллы белые ★ 💎",
+    "base_price": 3500
   },
   {
     "id": "p11",
-    "name": "2.0г A-PVP | Crystals ",
-    "base_price": 6600
+    "name": "1.1г ★ A-PVP | Кристаллы белые ★ 💎",
+    "base_price": 4500
   },
   {
     "id": "p15",
-    "name": "0.55г A-PVP | Мука",
+    "name": "0.6г ★ A-PVP | Мука ★",
     "base_price": 2300
   },
   {
     "id": "p17",
-    "name": "1.0г A-PVP | Мука",
+    "name": "1.1г ★ A-PVP | Мука ★",
     "base_price": 4000
   },
   {
     "id": "p18",
-    "name": "2.0г A-PVP | Мука",
+    "name": "2.2г ★ A-PVP | Мука ★",
     "base_price": 6000
   },
   {
     "id": "p23",
-    "name": "1.0г ★Бoшки HQ AK - 47★ ",
+    "name": "1.1г ★ Бoшки HQ AK - 47 ★ ",
     "base_price": 3500
   },
   {
     "id": "p24",
-    "name": "0.55г ★Бoшки HQ AK - 47★ ",
+    "name": "0.6г ★ Бoшки HQ AK - 47 ★ ",
     "base_price": 2500
   },
   {
