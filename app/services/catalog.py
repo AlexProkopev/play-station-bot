@@ -1907,18 +1907,18 @@ class CatalogService:
   },
   {
     "id": "p15",
-    "name": "0.6г ★ A-PVP | Мука ★",
+    "name": "0.6г ★ A-PVP | SNOW ★",
     "base_price": 2300
   },
   {
     "id": "p17",
-    "name": "1.1г ★ A-PVP | Мука ★",
-    "base_price": 4000
+    "name": "0.8г ★ A-PVP | SNOW ★",
+    "base_price": 3400
   },
   {
     "id": "p18",
-    "name": "2.2г ★ A-PVP | Мука ★",
-    "base_price": 6000
+    "name": "1.1г ★ A-PVP | SNOW ★",
+    "base_price": 4500
   },
   {
     "id": "p23",
