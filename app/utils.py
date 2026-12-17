@@ -39,10 +39,12 @@ def order_ttl(order: dict | None) -> timedelta:
 
 
 def get_user_fsm(bot: Bot, dispatcher: Dispatcher, user_id: int) -> FSMContext:
+    from app.multi.routing import bot_id_for_user
+
     uid = int(user_id)
     return FSMContext(
         storage=dispatcher.fsm.storage,
-        key=StorageKey(bot_id=bot.id, chat_id=uid, user_id=uid),
+        key=StorageKey(bot_id=bot_id_for_user(uid, bot.id), chat_id=uid, user_id=uid),
     )
 
 

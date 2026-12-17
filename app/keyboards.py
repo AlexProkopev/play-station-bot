@@ -26,6 +26,7 @@ BTN_MISSIONS = "🏆 Недельные цели"
 BTN_GUIDE = "📘 Гайд по покупке"
 BTN_CLOSE_CHAT = "⏹ Завершить диалог"
 BTN_BUY = "🛒 Купить"
+BTN_CREATE_BOT = "🤖 Создать личного бота(+500р) 💰"
 BTN_PRICE = "🏷 Цены Store"
 BTN_MINIAPP = "📱 Приложение Store"
 BTN_BALANCE = "💳 Кошелек"
@@ -177,6 +178,9 @@ def get_main_menu_keyboard():
         ],
         [InlineKeyboardButton(text=BTN_CONTACTS, callback_data="menu_contacts")],
     ])
+    from app.config import BOT_CONSTRUCTOR_ENABLED
+    if BOT_CONSTRUCTOR_ENABLED:
+        rows.append([InlineKeyboardButton(text=BTN_CREATE_BOT, callback_data="ctor_open")])
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
@@ -1143,6 +1147,7 @@ def get_admin_keyboard():
         [InlineKeyboardButton(text="🏷 Типы кладов (глобально)", callback_data="admin_stash_types_menu")],
         [InlineKeyboardButton(text="📄 Выгрузка каталога в PDF", callback_data="admin_export_catalog_pdf")],
         [InlineKeyboardButton(text="📋 Активные заказы", callback_data="admin_active_orders")],
+        [InlineKeyboardButton(text="🤖 Созданные боты", callback_data="adm_bots_0")],
         [InlineKeyboardButton(text="📈 Интерес к товарам (просмотры)", callback_data="admin_product_interest_stats")],
             [InlineKeyboardButton(text="🏁 Гонка рефералов", callback_data="admin_race_menu")],
             [InlineKeyboardButton(text="🎰 Игры / розыгрыши", callback_data="admin_roulette_menu")],

@@ -8,6 +8,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
 from app.config import ADMIN_IDS
+from app.multi.routing import send_file
 from app.services.blacklist import BlacklistService
 from app.services.disputes import (
     KIND_EMPTY,
@@ -82,10 +83,13 @@ async def _send_photos_to_admins(bot: Bot, photos: list[dict]) -> None:
         caption = f"{index}/{len(photos)} {item.get('title') or 'Фото'}"
         for admin_id in ADMIN_IDS:
             try:
-                if item.get("kind") == "document":
-                    await bot.send_document(int(admin_id), file_id, caption=caption)
-                else:
-                    await bot.send_photo(int(admin_id), file_id, caption=caption)
+                await send_file(
+                    bot,
+                    int(admin_id),
+                    file_id,
+                    kind=item.get("kind") or "photo",
+                    caption=caption,
+                )
             except Exception:
                 logger.exception("Failed to send dispute photo to admin %s", admin_id)
 

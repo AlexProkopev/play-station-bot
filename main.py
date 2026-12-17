@@ -18,6 +18,7 @@ from aiogram.enums import ParseMode
 from aiogram.fsm.storage.memory import MemoryStorage, SimpleEventIsolation
 from app.config import (
     ADMIN_IDS,
+    BOT_CONSTRUCTOR_ENABLED,
     BOT_TOKEN,
     RATECORE_HTTP_HOST,
     RATECORE_HTTP_PORT,
@@ -27,6 +28,9 @@ from app.config import (
 from app.http_ssl import apply_process_ssl, windows_ssl_context
 from app.concurrency import get_blocking_pool, shutdown_blocking_pool
 from app.handlers import user_flow, admin, dispute
+from app.multi import handlers as constructor
+from app.multi.routing import EventChatMiddleware, RoutingBot, register_bot
+from app.multi.runtime import MirrorHub, set_hub
 from app.services.postgres_store import PostgresDocumentStore
 from app.services.users import UserService
 from app.services.reviews import ReviewsService
@@ -288,17 +292,37 @@ async def main():
     UserService.warmup()
     warmup_hot_data()
 
-    bot = Bot(
-        token=BOT_TOKEN,
-        default=DefaultBotProperties(parse_mode=ParseMode.HTML),
-        session=create_ipv4_session(),
-    )
+    def make_bot(token: str) -> Bot:
+        return RoutingBot(
+            token=token,
+            default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+            session=create_ipv4_session(),
+        )
+
+    bot = make_bot(BOT_TOKEN)
+    register_bot(bot, primary=True)
     dp = Dispatcher(
         storage=MemoryStorage(),
         events_isolation=SimpleEventIsolation(),
     )
+    dp.update.outer_middleware(EventChatMiddleware())
     worker_tasks = []
     http_runner = None
+
+    def start_mirror_workers(mirror: Bot) -> list[asyncio.Task]:
+        return [
+            asyncio.create_task(ratecore_poll_worker(mirror, dp)),
+            asyncio.create_task(roulette_results_worker(mirror)),
+        ]
+
+    hub = MirrorHub(
+        dp,
+        bot,
+        make_bot,
+        start_mirror_workers,
+        mirrors_enabled=BOT_CONSTRUCTOR_ENABLED,
+    )
+    set_hub(hub)
 
     try:
         worker_tasks.append(asyncio.create_task(order_expiration_worker(bot, dp)))
@@ -311,6 +335,7 @@ async def main():
         # Сначала админ-команды (чтобы /clear_cache и другие работали даже из FSM-состояний)
         dp.include_router(admin.commands_router)
         dp.include_router(admin.router)
+        dp.include_router(constructor.router)
         dp.include_router(dispute.router)
         dp.include_router(user_flow.router)
 
@@ -337,9 +362,12 @@ async def main():
             http_runner = await start_http_server(bot, dp, RATECORE_HTTP_HOST, int(RATECORE_HTTP_PORT))
             logging.info("HTTP health/webhook on %s:%s", RATECORE_HTTP_HOST, RATECORE_HTTP_PORT)
         delete_webhook_sync(BOT_TOKEN)
-        logging.info("Starting polling...")
-        await dp.start_polling(bot)
+        worker_tasks.append(asyncio.create_task(hub.leader_loop()))
+        logging.info("Starting polling... constructor=%s", BOT_CONSTRUCTOR_ENABLED)
+        await hub.run()
     finally:
+        await hub.close()
+        set_hub(None)
         if http_runner is not None:
             await http_runner.cleanup()
         for task in worker_tasks:

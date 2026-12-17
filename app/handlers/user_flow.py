@@ -65,6 +65,7 @@ import app.keyboards as kb
 from app.config import ADMIN_ID, ADMIN_IDS, is_admin
 from datetime import datetime, timedelta
 from app.utils import get_now_msk, send_user_to_start, send_home_to_chat
+from app.multi import routing
 
 router = Router()
 
@@ -2225,7 +2226,10 @@ async def _forward_with_admin_controls(bot: Bot, source_message: Message, header
     for admin_id in ADMIN_IDS:
         forwarded_id = 0
         try:
-            forwarded = await source_message.forward(admin_id)
+            if routing.pick_target(bot, int(admin_id)) is None:
+                forwarded = await source_message.forward(admin_id)
+            else:
+                forwarded = await routing.relay_message(bot, source_message, int(admin_id))
             forwarded_id = forwarded.message_id
         except Exception:
             forwarded_id = 0
@@ -3946,7 +3950,13 @@ async def _show_price_item_card(callback: CallbackQuery, item_id: str) -> None:
             await callback.bot.send_photo(chat_id, photo)
             sent = True
         except Exception:
-            logger.exception("Failed to send price photo for %s", item_id)
+            primary = routing.primary_bot()
+            try:
+                if primary is None or primary.id == callback.bot.id:
+                    raise
+                await routing.send_file(primary, chat_id, photo, via=callback.bot)
+            except Exception:
+                logger.exception("Failed to send price photo for %s", item_id)
     await _send_price_text(callback.bot, chat_id, text, markup)
     sent = True
     if sent and callback.message:

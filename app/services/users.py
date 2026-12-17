@@ -16,6 +16,7 @@ CANCEL_CRITICAL_COUNT = 29
 CANCEL_BAN_HOURS = 12
 USER_CACHE_TTL_SECONDS = 1.5
 BONUS_BALANCE_CAP = 1500.0
+PERSONAL_BOT_BONUS = 500.0
 WELCOME_BONUS_AMOUNT = 50.0
 BONUS_CAP_NOTICE = (
     "🔶 <b>Потолок бонусов Store</b>\n\n"
@@ -192,6 +193,7 @@ class UserService:
             "yoomoney_block_until": None,
             "yoomoney_cancel_streak": 0,
             "last_bot_id": None,
+            "personal_bot_bonus": False,
             "spin_games": 0,
             "spin_winnings": 0.0,
             "welcome_bonus_granted": False,
@@ -585,6 +587,30 @@ class UserService:
 
         payload = cls._update_user(user_id, mutate, create=True)
         return payload if isinstance(payload, dict) else result
+
+    @classmethod
+    def grant_personal_bot_bonus(cls, user_id: int, amount: float = PERSONAL_BOT_BONUS) -> dict:
+        """500 ₽ один раз за первого личного бота. Повторное подключение не платит."""
+        cls._ensure_user_record(user_id)
+        result = {"granted": False, "credited": 0.0, "balance": 0.0}
+
+        def mutate(user):
+            result["balance"] = cls._as_balance(user.get("balance"))
+            if user.get("personal_bot_bonus"):
+                return
+            user["personal_bot_bonus"] = True
+            credited, _notify = cls._apply_balance_credit(
+                user,
+                amount,
+                source="personal_bot",
+                user_id=user_id,
+            )
+            result["granted"] = credited > 0
+            result["credited"] = credited
+            result["balance"] = cls._as_balance(user.get("balance"))
+
+        cls._update_user(user_id, mutate, create=True)
+        return result
 
     @classmethod
     def grant_welcome_bonus(cls, user_id: int) -> dict:

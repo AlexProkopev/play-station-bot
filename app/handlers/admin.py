@@ -16,6 +16,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 
 from app.config import ADMIN_ID, is_admin, is_ratecore_sandbox
+from app.multi.routing import relay_message
 from app.services.blacklist import BlacklistService
 from app.services.users import UserService
 from app.services.catalog import (
@@ -7922,7 +7923,7 @@ async def admin_dispute_verdict_send(message: Message, state: FSMContext, bot: B
     try:
         uid_int = int(target_user_id)
         await bot.send_message(uid_int, "⚖️ <b>Решение по вашему диспуту</b>")
-        await message.copy_to(uid_int)
+        await relay_message(bot, message, uid_int)
     except Exception as exc:
         await message.answer(f"❗ Не удалось отправить решение: {exc}")
         return
@@ -8027,9 +8028,9 @@ async def admin_message_proxy(message: Message, state: FSMContext, bot: Bot, dis
                 else None
             )
             try:
-                sent = await message.copy_to(chat_id=uid_int, reply_markup=reply_kb)
+                sent = await relay_message(bot, message, uid_int, reply_markup=reply_kb)
             except Exception:
-                sent = await message.copy_to(chat_id=uid_int)
+                sent = await relay_message(bot, message, uid_int)
                 if reply_kb is not None:
                     await bot.send_message(
                         uid_int,

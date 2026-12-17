@@ -46,6 +46,9 @@ SHOP_NAME = (os.getenv("SHOP_NAME") or "PlayStation™Store").strip() or "PlaySt
 DIAMOND_SITE_URL = (os.getenv("DIAMOND_SITE_URL") or "").strip()
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
+# Конструктор личного бота. Несколько сервисов на одной базе могут быть включены:
+# созданных ботов опрашивает только тот, кто держит блокировку.
+BOT_CONSTRUCTOR_ENABLED = (os.getenv("BOT_CONSTRUCTOR_ENABLED") or "1").strip().lower() not in {"0", "false", "no", "off"}
 ADMIN_IDS = parse_admin_ids(os.getenv("ADMIN_IDS"))
 ADMIN_ID = ADMIN_IDS[0] if ADMIN_IDS else None
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY") # Ключ для ChatGPT

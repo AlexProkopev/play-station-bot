@@ -197,10 +197,35 @@ async def copy_messages_to_all_users(bot: Bot, messages: list[Message]) -> tuple
     usable = [item for item in messages if item and item.message_id]
     if not usable:
         return 0, 0
+    from app.multi.routing import pick_target
+
     from_chat_id = usable[0].chat.id
     message_ids = [item.message_id for item in usable]
+    reupload: dict[str, object] = {}
+
+    async def send_reuploaded(chat_id: int) -> None:
+        if "items" not in reupload:
+            caption = None
+            items = []
+            for item in usable:
+                caption = caption or message_html(item) or (getattr(item, "html_caption", None) or "").strip() or None
+                if message_media_kind(item) not in (None, "text"):
+                    items.append(await download_message_media(bot, item))
+            reupload["items"] = items
+            reupload["caption"] = caption
+        items = reupload["items"]
+        caption = reupload["caption"]
+        if items:
+            short = caption if caption and len(caption) <= CAPTION_LIMIT else None
+            extra = caption if caption and short is None else None
+            await _send_media_bundle(bot, chat_id, items, short, extra)
+        elif caption:
+            await bot.send_message(chat_id, caption)
 
     async def sender(chat_id: int):
+        if pick_target(bot, chat_id) is not None:
+            await send_reuploaded(chat_id)
+            return
         if len(message_ids) == 1:
             try:
                 await bot.copy_message(
