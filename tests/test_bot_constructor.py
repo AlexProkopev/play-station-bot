@@ -107,6 +107,31 @@ class RegistryTests(unittest.TestCase):
         callbacks = [btn.callback_data for row in markup.inline_keyboard for btn in row]
         self.assertIn("adm_bots_0", callbacks)
 
+    def test_created_bot_stays_on_parent_tenant(self) -> None:
+        with patch.object(registry, "constructor_tenant", return_value="shop-a"):
+            ok, _ = registry.register(42, "owner", 200002, "mirror_bot", MIRROR_TOKEN)
+            self.assertTrue(ok)
+            self.assertEqual([item["bot_token"] for item in registry.list_active()], [MIRROR_TOKEN])
+            self.assertEqual(registry.get_owner_bot(42)["bot_username"], "mirror_bot")
+        with patch.object(registry, "constructor_tenant", return_value="shop-b"):
+            self.assertEqual(registry.list_active(), [])
+            self.assertIsNone(registry.get_owner_bot(42))
+            self.assertEqual(registry.list_for_admin(), [])
+        with patch.object(registry, "constructor_tenant", return_value="shop-a"):
+            self.assertEqual([item["bot_token"] for item in registry.list_active()], [MIRROR_TOKEN])
+
+    def test_legacy_bot_without_tenant_keeps_working(self) -> None:
+        registry.register(42, "owner", 200002, "mirror_bot", MIRROR_TOKEN)
+        bots = registry._load_file()
+        bots[0]["tenant_id"] = ""
+        registry._save_file(bots)
+        with patch.object(registry, "constructor_tenant", return_value="shop-a"):
+            self.assertEqual(registry.list_active(), [])
+            self.assertEqual([item["bot_token"] for item in registry.list_unscoped_active()], [MIRROR_TOKEN])
+        with patch.object(registry, "constructor_tenant", return_value="shop-b"):
+            self.assertEqual(registry.list_active(), [])
+            self.assertEqual([item["bot_token"] for item in registry.list_unscoped_active()], [MIRROR_TOKEN])
+
 
 class RoutingTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -242,6 +267,8 @@ class MirrorHubTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(follower.mirror_tokens(), [])
 
         with patch("app.multi.runtime.registry.claim_leader", return_value=True), patch(
+            "app.multi.runtime.registry.claim_legacy_leader", return_value=False
+        ), patch(
             "app.multi.runtime.registry.list_active",
             return_value=[{"bot_token": MIRROR_TOKEN}],
         ), patch.object(follower, "_probe", new=AsyncMock(return_value=True)), patch.object(

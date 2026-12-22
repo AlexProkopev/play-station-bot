@@ -47,6 +47,7 @@ class MirrorHub:
         self._workers: dict[str, list[asyncio.Task]] = {}
         self._primary_alive = True
         self._leader = False
+        self._legacy_leader = False
         self._owner = (
             os.getenv("RAILWAY_REPLICA_ID")
             or f"{os.getenv('RAILWAY_SERVICE_NAME') or 'local'}:{os.getpid()}"
@@ -178,22 +179,31 @@ class MirrorHub:
         return alive
 
     async def sync_mirrors(self) -> None:
-        """Только один сервис из пяти опрашивает созданных ботов. Остальные их записывают."""
+        """Опрос созданных ботов — только у сервиса, где их подключили.
+
+        Соседний Railway-сервис со своим Ratecore API эти зеркала не забирает.
+        Реплики одного сервиса выбирают лидера между собой.
+        """
         if not self.mirrors_enabled or self._closing:
             return
         leader = registry.claim_leader(self._owner)
-        if not leader:
-            if self._leader or self._mirrors:
+        legacy_leader = registry.claim_legacy_leader(self._owner)
+        if not leader and not legacy_leader:
+            if self._leader or self._legacy_leader or self._mirrors:
                 logger.info("Another service polls created bots. This one only accepts new tokens.")
                 for token in list(self._mirrors):
                     await self._remove(token)
                 self._leader = False
+                self._legacy_leader = False
                 await self.request_reload()
             return
-        became = not self._leader
-        self._leader = True
+        became = (leader and not self._leader) or (legacy_leader and not self._legacy_leader)
+        self._leader = leader
+        self._legacy_leader = legacy_leader
         try:
-            rows = registry.list_active()
+            rows = registry.list_active() if leader else []
+            if legacy_leader:
+                rows.extend(registry.list_unscoped_active())
         except Exception:
             logger.exception("Failed to load mirror bots registry")
             return
