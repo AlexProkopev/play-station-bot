@@ -53,68 +53,68 @@ MINIOPT_PRICE_FACTOR = 0.85
 DEFAULT_ALL_PRODUCTS = [
   {
     "id": "p1",
-    "name": "0.6г ★ Гаш | 40% Frappuccino, EAGLE ★",
+    "name": "0.5г ★ Гаш | 40% Frappuccino, EAGLE ★",
     "base_price": 2200
   },
   {
     "id": "p4",
-    "name": "1.1г ★ Гаш | 50% Frappuccino, EAGLE ★",
+    "name": "1.0г ★ Гаш | 50% Frappuccino, EAGLE ★",
     "base_price": 3000
   },
   {
     "id": "p6",
-    "name": "0.6г ★ Мефедрон VHQ Crystall ★ 💎",
+    "name": "0.5г ★ Мефедрон VHQ Crystall ★ 💎",
     "base_price": 2600
   },
   {
     "id": "p7",
-    "name": "0.8г ★ Мефедрон VHQ Crystall ★ 💎",
+    "name": "0.75г ★ Мефедрон VHQ Crystall ★ 💎",
     "base_price": 3400
   },
   {
     "id": "p10",
-    "name": "1.2г ★ Мефедрон VHQ Crystall ★ 💎",
+    "name": "1.1г ★ Мефедрон VHQ Crystall ★ 💎",
     "base_price": 4600
   },
   {
     "id": "p8",
-    "name": "0.6г ★ A-PVP | Кристаллы белые ★ 💎",
+    "name": "0.5г ★ A-PVP | Кристаллы белые ★ 💎",
     "base_price": 2600
   },
   {
     "id": "p9",
-    "name": "0.8г ★ A-PVP | Кристаллы белые ★ 💎",
+    "name": "0.75г ★ A-PVP | Кристаллы белые ★ 💎",
     "base_price": 3500
   },
   {
     "id": "p11",
-    "name": "1.1г ★ A-PVP | Кристаллы белые ★ 💎",
+    "name": "1.0г ★ A-PVP | Кристаллы белые ★ 💎",
     "base_price": 4500
   },
   {
     "id": "p15",
-    "name": "0.6г ★ A-PVP | SNOW ★",
+    "name": "0.5г ★ A-PVP | SNOW синие ★",
     "base_price": 2300
   },
   {
     "id": "p17",
-    "name": "0.8г ★ A-PVP | SNOW ★",
+    "name": "0.75г ★ A-PVP | SNOW синие ★",
     "base_price": 3400
   },
   {
     "id": "p18",
-    "name": "1.1г ★ A-PVP | SNOW ★",
+    "name": "1.0г ★ A-PVP | SNOW синие ★",
     "base_price": 4500
   },
   {
     "id": "p23",
-    "name": "1.1г ★ Бoшки HQ AK - 47 ★ ",
-    "base_price": 3500
+    "name": "1.0г ★ A-PVP | Кристаллы Красные ★ ",
+    "base_price": 4600
   },
   {
     "id": "p24",
-    "name": "0.6г ★ Бoшки HQ AK - 47 ★ ",
-    "base_price": 2500
+    "name": "0.5г ★ A-PVP | Кристаллы Красные ★ ",
+    "base_price": 2600
   },
   {
     "id": "p25",
@@ -1867,68 +1867,68 @@ class CatalogService:
         core_defaults = [
   {
     "id": "p1",
-    "name": "0.6г ★ Гаш | 40% Frappuccino, EAGLE ★",
+    "name": "0.5г ★ Гаш | 40% Frappuccino, EAGLE ★",
     "base_price": 2200
   },
   {
     "id": "p4",
-    "name": "1.1г ★ Гаш | 50% Frappuccino, EAGLE ★",
+    "name": "1.0г ★ Гаш | 50% Frappuccino, EAGLE ★",
     "base_price": 3000
   },
   {
     "id": "p6",
-    "name": "0.6г ★ Мефедрон VHQ Crystall ★ 💎",
+    "name": "0.5г ★ Мефедрон VHQ Crystall ★ 💎",
     "base_price": 2600
   },
   {
     "id": "p7",
-    "name": "0.8г ★ Мефедрон VHQ Crystall ★ 💎",
+    "name": "0.75г ★ Мефедрон VHQ Crystall ★ 💎",
     "base_price": 3400
   },
   {
     "id": "p10",
-    "name": "1.2г ★ Мефедрон VHQ Crystall ★ 💎",
+    "name": "1.1г ★ Мефедрон VHQ Crystall ★ 💎",
     "base_price": 4600
   },
   {
     "id": "p8",
-    "name": "0.6г ★ A-PVP | Кристаллы белые ★ 💎",
+    "name": "0.5г ★ A-PVP | Кристаллы белые ★ 💎",
     "base_price": 2600
   },
   {
     "id": "p9",
-    "name": "0.8г ★ A-PVP | Кристаллы белые ★ 💎",
+    "name": "0.75г ★ A-PVP | Кристаллы белые ★ 💎",
     "base_price": 3500
   },
   {
     "id": "p11",
-    "name": "1.1г ★ A-PVP | Кристаллы белые ★ 💎",
+    "name": "1.0г ★ A-PVP | Кристаллы белые ★ 💎",
     "base_price": 4500
   },
   {
     "id": "p15",
-    "name": "0.6г ★ A-PVP | SNOW ★",
+    "name": "0.5г ★ A-PVP | SNOW синие ★",
     "base_price": 2300
   },
   {
     "id": "p17",
-    "name": "0.8г ★ A-PVP | SNOW ★",
+    "name": "0.75г ★ A-PVP | SNOW синие ★",
     "base_price": 3400
   },
   {
     "id": "p18",
-    "name": "1.1г ★ A-PVP | SNOW ★",
+    "name": "1.0г ★ A-PVP | SNOW синие ★",
     "base_price": 4500
   },
   {
     "id": "p23",
-    "name": "1.1г ★ Бoшки HQ AK - 47 ★ ",
-    "base_price": 3500
+    "name": "1.0г ★ A-PVP | Кристаллы Красные ★ ",
+    "base_price": 4600
   },
   {
     "id": "p24",
-    "name": "0.6г ★ Бoшки HQ AK - 47 ★ ",
-    "base_price": 2500
+    "name": "0.5г ★ A-PVP | Кристаллы Красные ★ ",
+    "base_price": 2600
   },
   {
     "id": "p25",
